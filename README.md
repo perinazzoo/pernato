@@ -2,14 +2,18 @@
 
 ![Pernato family specimen](assets/specimen.png)
 
-**Pernato** is an open-source, heavy display typeface built for assertive headlines, titles and brand accents. It is a customized derivative of [Libre Franklin](https://github.com/googlefonts/Libre-Franklin), with sharpened terminals, compact uppercase proportions, and refined optical spacing.
+**Pernato** is an open-source, display typeface built for assertive headlines, titles and brand accents. It is a customized derivative of [Libre Franklin](https://github.com/googlefonts/Libre-Franklin), with sharpened terminals, compact uppercase proportions, and refined optical spacing.
 
-The family includes four static styles: ExtraBold (800) and Black (900), each in upright and italic. Every style has 918 mapped Unicode characters, extended Latin coverage (including Brazilian Portuguese), numerals, punctuation and inherited OpenType features. The upright styles are drawn from the upright upstream font rather than mechanically unslanting the italic. All four styles share the same 1.5 internal version and are built with the same refinement pipeline. The 1.3 update introduces a straight diagonal on 7, firmer 6/9 forms, and subtly squared bowls while preserving all advance widths. See [the numeral comparison](assets/numeral-refinement.png). Version 1.4 adds optical kerning for tight numeric pairs without changing the outlines or nominal glyph advances. See [the tracking comparison](assets/numeric-kerning.png). Version 1.5 narrows the entire family horizontally by approximately 2.82%, including advances and kerning, without changing vertical metrics. See [the width comparison](assets/width-comparison.png).
+The family includes eight static styles: SemiBold (600), Bold (700), ExtraBold (800) and Black (900), each in upright and italic. Every style has 918 mapped Unicode characters, extended Latin coverage (including Brazilian Portuguese), numerals, punctuation and inherited OpenType features. The upright styles are drawn from the upright upstream font rather than mechanically unslanting the italic. All eight styles share the same 1.6 internal version and are built with the same refinement pipeline. The 1.3 update introduces a straight diagonal on 7, firmer 6/9 forms, and subtly squared bowls while preserving all advance widths. See [the numeral comparison](assets/numeral-refinement.png). Version 1.4 adds optical kerning for tight numeric pairs without changing the outlines or nominal glyph advances. See [the tracking comparison](assets/numeric-kerning.png). Version 1.5 narrows the entire family horizontally by approximately 2.82%, including advances and kerning, without changing vertical metrics. See [the width comparison](assets/width-comparison.png). Version 1.6 adds SemiBold and Bold in both upright and italic, with weight-specific numeral refinements. The previous four styles retain their outlines and metrics.
 
 ## Download
 
 | Style | Weight | WOFF2 (web) | TTF (desktop) |
 |---|---:|---|---|
+| SemiBold | 600 | [WOFF2](fonts/Pernato-SemiBold.woff2?raw=true) | [TTF](fonts/Pernato-SemiBold.ttf?raw=true) |
+| SemiBold Italic | 600 | [WOFF2](fonts/Pernato-SemiBoldItalic.woff2?raw=true) | [TTF](fonts/Pernato-SemiBoldItalic.ttf?raw=true) |
+| Bold | 700 | [WOFF2](fonts/Pernato-Bold.woff2?raw=true) | [TTF](fonts/Pernato-Bold.ttf?raw=true) |
+| Bold Italic | 700 | [WOFF2](fonts/Pernato-BoldItalic.woff2?raw=true) | [TTF](fonts/Pernato-BoldItalic.ttf?raw=true) |
 | ExtraBold | 800 | [WOFF2](fonts/Pernato-ExtraBold.woff2?raw=true) | [TTF](fonts/Pernato-ExtraBold.ttf?raw=true) |
 | ExtraBold Italic | 800 | [WOFF2](fonts/Pernato-ExtraBoldItalic.woff2?raw=true) | [TTF](fonts/Pernato-ExtraBoldItalic.ttf?raw=true) |
 | Black | 900 | [WOFF2](fonts/Pernato-Black.woff2?raw=true) | [TTF](fonts/Pernato-Black.ttf?raw=true) |
@@ -22,12 +26,12 @@ Open [the specimen](specimen.html) locally after cloning or downloading this rep
 Self-host the WOFF2 file and add the following CSS, adjusting the path to your project:
 
 ```css
-/* Use the four @font-face declarations in pernato.css. */
+/* Use the eight @font-face declarations in pernato.css. */
 @import url('./pernato.css');
 
 h1 {
   font-family: 'Pernato', sans-serif;
-  font-weight: 900; /* or 800 */
+  font-weight: 900; /* or 600, 700, 800 */
   font-style: normal; /* or italic */
   font-synthesis: none;
   font-kerning: normal;
@@ -44,11 +48,11 @@ The repository contains the original, unmodified OFL-licensed upstream variable 
 
 ```sh
 python -m pip install -r sources/requirements.txt
-python sources/build.py 'sources/upstream/LibreFranklin[wght].ttf' build 800
-python sources/build.py 'sources/upstream/LibreFranklin-Italic[wght].ttf' build 800
-python sources/build.py 'sources/upstream/LibreFranklin[wght].ttf' build 900
-python sources/build.py 'sources/upstream/LibreFranklin-Italic[wght].ttf' build 900
-for style in ExtraBold ExtraBoldItalic Black BlackItalic; do
+for weight in 600 700 800 900; do
+  python sources/build.py 'sources/upstream/LibreFranklin[wght].ttf' build "$weight"
+  python sources/build.py 'sources/upstream/LibreFranklin-Italic[wght].ttf' build "$weight"
+done
+for style in SemiBold SemiBoldItalic Bold BoldItalic ExtraBold ExtraBoldItalic Black BlackItalic; do
   python sources/refine.py "build/Pernato-${style}.ttf" build/refined
   python sources/angular.py "build/refined/Pernato-${style}.ttf" build/angular
   python sources/numeric_kerning.py "build/angular/Pernato-${style}.ttf" build/kerned

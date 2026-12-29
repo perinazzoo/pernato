@@ -18,8 +18,8 @@ OUT=Path(sys.argv[2] if len(sys.argv)>2 else "output")
 OUT.mkdir(parents=True,exist_ok=True)
 NAME='Pernato'
 weight_class = int(sys.argv[3]) if len(sys.argv)>3 else 900
-if weight_class not in (800,900): raise ValueError('Supported weights: 800 and 900')
-family_weight = 'Black' if weight_class==900 else 'ExtraBold'
+if weight_class not in (600,700,800,900): raise ValueError('Supported weights: 600, 700, 800 and 900')
+family_weight = {600:'SemiBold',700:'Bold',800:'ExtraBold',900:'Black'}[weight_class]
 is_italic = TTFont(SOURCE)['post'].italicAngle != 0
 font_style = family_weight + (' Italic' if is_italic else '')
 style_key = font_style.replace(' ', '')
@@ -138,11 +138,17 @@ font['OS/2'].fsType=0
 font['OS/2'].achVendID='NONE'
 font['OS/2'].fsSelection=((font['OS/2'].fsSelection|1)&~64) if is_italic else ((font['OS/2'].fsSelection|64)&~(1|32|512))
 font['head'].macStyle = (font['head'].macStyle|2) if is_italic else (font['head'].macStyle&~3)
+if weight_class==700:
+    font['OS/2'].fsSelection=(font['OS/2'].fsSelection|32)&~64
+    font['head'].macStyle|=1
+elif weight_class==600:
+    font['OS/2'].fsSelection&=~32
+    font['head'].macStyle&=~1
 # Keep the full upstream copyright/OFL; remove trademark names for derivative.
 nt=font['name']; origcopy=nt.getDebugName(0)
 for k in [0,1,2,3,4,5,6,7,8,9,10,11,12,16,17,18,20,21,22,25,256,260,274]:
     nt.removeNames(nameID=k)
-names={0:origcopy+'\nCopyright 2026 The Pernato Project Authors.',1:NAME+' '+family_weight,2:'Italic' if is_italic else 'Regular',3:'Pernato;1.000;'+style_key,4:NAME+' '+font_style,5:'Version 1.000',6:FONT_PS,8:'Pernato project',9:'Based on Libre Franklin by Pablo Impallari, Rodrigo Fuenzalida, Nhung Nguyen',10:'Modified OFL typeface with adjusted stroke weight, x-height, slant, proportions and spacing; display use.',16:NAME,17:font_style}
+names={0:origcopy+'\nCopyright 2026 The Pernato Project Authors.',1:NAME if weight_class==700 else NAME+' '+family_weight,2:font_style if weight_class==700 else ('Italic' if is_italic else 'Regular'),3:'Pernato;1.000;'+style_key,4:NAME+' '+font_style,5:'Version 1.000',6:FONT_PS,8:'Pernato project',9:'Based on Libre Franklin by Pablo Impallari, Rodrigo Fuenzalida, Nhung Nguyen',10:'Modified OFL typeface with adjusted stroke weight, x-height, slant, proportions and spacing; display use.',16:NAME,17:font_style}
 for k,v in names.items():
     nt.setName(v,k,3,1,0x409)
     if all(ord(c)<128 for c in v): nt.setName(v,k,1,0,0)

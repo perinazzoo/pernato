@@ -11,7 +11,7 @@ src=Path(sys.argv[1] if len(sys.argv)>1 else 'v1/Pernato-BlackItalic.ttf')
 out=Path(sys.argv[2] if len(sys.argv)>2 else 'v2')
 out.mkdir(parents=True,exist_ok=True)
 f=TTFont(src)
-style_key=('Black' if f['OS/2'].usWeightClass==900 else 'ExtraBold') + ('Italic' if f['post'].italicAngle != 0 else '')
+style_key={600:'SemiBold',700:'Bold',800:'ExtraBold',900:'Black'}[f['OS/2'].usWeightClass] + ('Italic' if f['post'].italicAngle != 0 else '')
 version='1.100' if style_key=='BlackItalic' else '1.200'
 gs=f.getGlyphSet(); cmap=f.getBestCmap(); rev={}
 for c,n in cmap.items(): rev.setdefault(n,chr(c))

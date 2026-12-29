@@ -30,19 +30,22 @@ def numeric_kind(n):
 def draw7(p):
     # Straight diagonal; the flat top and firm angled foot retain the
     # existing width, stem weight, and characteristic cap.
-    for i,pt in enumerate([(0.033,1),(1,1),(1,.78),(.61,0),(.145,0),(.56,.737),(0,.737)]):
+    lighter=max(0,(800-weight)/100)
+    top=.737+.038*lighter
+    for i,pt in enumerate([(0.033,1),(1,1),(1,.78+.038*lighter),(.61,0),(.145+.077*lighter,0),(.56+.07*lighter,top),(0,top)]):
         (p.moveTo if i==0 else p.lineTo)(pt)
     p.closePath()
 def draw9(p, light):
     # Flatten the upper bowl slightly, retain a rounded outer shoulder,
     # and use a clean, angled cut at the tail and a more angular junction.
+    lighter=max(0,light-1)
     p.moveTo((.465,0))
     p.curveTo((.255,0),(.092,.102),(.049,.238))
     p.lineTo((.335-.012*light,.322))
-    p.lineTo((.373,.263))
-    p.curveTo((.405,.219),(.444,.216),(.48,.216))
-    p.curveTo((.585,.216),(.633,.292),(.637,.407))
-    p.lineTo((.637,.422))
+    p.lineTo((.373-.018*lighter,.263-.026*lighter))
+    p.curveTo((.405,.219-.026*lighter),(.444,.216-.026*lighter),(.48,.216-.026*lighter))
+    p.curveTo((.585+.018*lighter,.216-.026*lighter),(.633+.035*lighter,.292),(.637+.04*lighter,.407))
+    p.lineTo((.637+.04*lighter,.422))
     p.lineTo((.564,.39))
     p.curveTo((.524,.374),(.468,.368),(.409,.368))
     p.curveTo((.152,.368),(0,.49),(0,.672))
@@ -72,7 +75,7 @@ def redraw(n,kind):
     else: transform=Transform(w,0,slant*h,h,x0+slant*y0,y0)
     t=TTGlyphPen(None); p=TransformPen(Cu2QuPen(t,max_err=0.8,reverse_direction=False),transform)
     if kind=='seven':draw7(p)
-    else:draw9(p,1 if weight==800 else 0)
+    else:draw9(p,(900-weight)//100)
     g=t.glyph();g.recalcBounds(glyf)
     if g.numberOfContours!=old.numberOfContours:raise RuntimeError(n)
     # Center on original visual ink center to preserve perceived spacing.

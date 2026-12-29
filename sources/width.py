@@ -42,9 +42,9 @@ angle=math.degrees(math.atan(math.tan(math.radians(f['post'].italicAngle))*facto
 f['post'].italicAngle=angle
 f['hhea'].caretSlopeRun=otRound(math.tan(math.radians(-angle))*f['hhea'].caretSlopeRise)
 for rec in f['name'].names:
-    if rec.nameID==5:rec.string='Version 1.500'.encode(rec.getEncoding())
-    elif rec.nameID==3:rec.string=rec.toUnicode().replace('1.400','1.500').encode(rec.getEncoding())
-f['head'].fontRevision=1.5;f.recalcTimestamp=False;f.recalcBBoxes=True
+    if rec.nameID==5:rec.string='Version 1.600'.encode(rec.getEncoding())
+    elif rec.nameID==3:rec.string=rec.toUnicode().replace('1.400','1.600').encode(rec.getEncoding())
+f['head'].fontRevision=1.6;f.recalcTimestamp=False;f.recalcBBoxes=True
 f.save(out/src.name)
 w=TTFont(out/src.name);w.flavor='woff2';w.save(out/src.with_suffix('.woff2').name)
 print(src.name, 'horizontal multiplier', round(factor,8), 'italic angle',round(angle,3))
