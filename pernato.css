@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "Pernato";
+  src: url("./fonts/Pernato-BlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+.pernato {
+  font-family: "Pernato", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-synthesis: none;
+}
