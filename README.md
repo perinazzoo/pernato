@@ -1,17 +1,19 @@
 # Pernato
 
-![Pernato Black Italic specimen](assets/specimen.png)
+![Pernato family specimen](assets/specimen.png)
 
-**Pernato** is an open-source, bold italic display typeface built for assertive headlines, titles and brand accents. It is a customized derivative of [Libre Franklin](https://github.com/googlefonts/Libre-Franklin), with sharpened terminals, compact uppercase proportions, and refined optical spacing.
+**Pernato** is an open-source, heavy display typeface built for assertive headlines, titles and brand accents. It is a customized derivative of [Libre Franklin](https://github.com/googlefonts/Libre-Franklin), with sharpened terminals, compact uppercase proportions, and refined optical spacing.
 
-The initial release includes one static style, **Black Italic (900)**, with 918 mapped Unicode characters, extended Latin coverage (including Brazilian Portuguese), numerals, punctuation and the inherited OpenType features.
+The family includes four static styles: ExtraBold (800) and Black (900), each in upright and italic. Every style has 918 mapped Unicode characters, extended Latin coverage (including Brazilian Portuguese), numerals, punctuation and inherited OpenType features. The upright styles are drawn from the upright upstream font rather than mechanically unslanting the italic. The original Black Italic remains unchanged.
 
 ## Download
 
-| Format | File | Use |
-|---|---|---|
-| WOFF2 | [Pernato-BlackItalic.woff2](fonts/Pernato-BlackItalic.woff2?raw=true) | Web |
-| TTF | [Pernato-BlackItalic.ttf](fonts/Pernato-BlackItalic.ttf?raw=true) | Desktop and design applications |
+| Style | Weight | WOFF2 (web) | TTF (desktop) |
+|---|---:|---|---|
+| ExtraBold | 800 | [WOFF2](fonts/Pernato-ExtraBold.woff2?raw=true) | [TTF](fonts/Pernato-ExtraBold.ttf?raw=true) |
+| ExtraBold Italic | 800 | [WOFF2](fonts/Pernato-ExtraBoldItalic.woff2?raw=true) | [TTF](fonts/Pernato-ExtraBoldItalic.ttf?raw=true) |
+| Black | 900 | [WOFF2](fonts/Pernato-Black.woff2?raw=true) | [TTF](fonts/Pernato-Black.ttf?raw=true) |
+| Black Italic | 900 | [WOFF2](fonts/Pernato-BlackItalic.woff2?raw=true) | [TTF](fonts/Pernato-BlackItalic.ttf?raw=true) |
 
 Open [the specimen](specimen.html) locally after cloning or downloading this repository.
 
@@ -20,34 +22,35 @@ Open [the specimen](specimen.html) locally after cloning or downloading this rep
 Self-host the WOFF2 file and add the following CSS, adjusting the path to your project:
 
 ```css
-@font-face {
-  font-family: 'Pernato';
-  src: url('/fonts/Pernato-BlackItalic.woff2') format('woff2');
-  font-weight: 900;
-  font-style: italic;
-  font-display: swap;
-}
+/* Use the four @font-face declarations in pernato.css. */
+@import url('./pernato.css');
 
 h1 {
   font-family: 'Pernato', sans-serif;
-  font-weight: 900;
-  font-style: italic;
+  font-weight: 900; /* or 800 */
+  font-style: normal; /* or italic */
+  font-synthesis: none;
 }
 ```
 
-The font files already contain the italic drawing; avoid applying an additional skew transform. Use it for display text and pair it with a more neutral typeface for long passages.
+The italic font files contain the italic drawing; avoid applying an additional skew transform. Use the family for display text and pair it with a neutral typeface for long passages.
 
 ## Build
 
-The repository contains the original, unmodified OFL-licensed upstream variable font and the two reproducible outline-refinement scripts.
+The repository contains the original, unmodified OFL-licensed upstream variable fonts and the two reproducible outline-refinement scripts.
 
 ```sh
 python -m pip install -r sources/requirements.txt
-python sources/build.py 'sources/upstream/LibreFranklin-Italic[wght].ttf' build
-python sources/refine.py build/Pernato-BlackItalic.ttf fonts
+python sources/build.py 'sources/upstream/LibreFranklin[wght].ttf' build 800
+python sources/build.py 'sources/upstream/LibreFranklin-Italic[wght].ttf' build 800
+python sources/build.py 'sources/upstream/LibreFranklin[wght].ttf' build 900
+python sources/build.py 'sources/upstream/LibreFranklin-Italic[wght].ttf' build 900
+for style in ExtraBold ExtraBoldItalic Black BlackItalic; do
+  python sources/refine.py "build/Pernato-${style}.ttf" fonts
+done
 ```
 
-The build starts with the 900-weight italic instance, adjusts outline weight and x-height, and refines terminals, widths and spacing. The TTF and WOFF2 are generated from the same final geometry.
+Each build starts with the matching weight and posture of the upstream font, adjusts outline weight and x-height, and refines terminals, widths and spacing. The TTF and WOFF2 are generated from the same final geometry.
 
 ## Credits and license
 
@@ -56,6 +59,6 @@ Pernato is licensed under the [SIL Open Font License 1.1](OFL.txt), which permit
 - Original typeface: **Libre Franklin**, copyright 2020 The Libre Franklin Project Authors. Original designers: Pablo Impallari, Rodrigo Fuenzalida and Nhung Nguyen.
 - Modified family: **Pernato**, copyright 2026 The Pernato Project Authors.
 - Upstream project: [Libre Franklin](https://github.com/googlefonts/Libre-Franklin).
-- The upstream variable font was obtained from the [Google Fonts distribution](https://github.com/google/fonts/tree/main/ofl/librefranklin). Its SHA-256 is recorded in [sources/upstream/SHA256SUMS](sources/upstream/SHA256SUMS).
+- The upstream variable fonts were obtained from the [Google Fonts distribution](https://github.com/google/fonts/tree/main/ofl/librefranklin). Their SHA-256 hashes are recorded in [sources/upstream/SHA256SUMS](sources/upstream/SHA256SUMS).
 
 Keep the original copyright notices and OFL license when redistributing font files. No proprietary font files are included.

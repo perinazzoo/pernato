@@ -17,15 +17,21 @@ SOURCE=Path(sys.argv[1] if len(sys.argv)>1 else "LibreFranklin-Italic.ttf")
 OUT=Path(sys.argv[2] if len(sys.argv)>2 else "output")
 OUT.mkdir(parents=True,exist_ok=True)
 NAME='Pernato'
-FONT_PS='Pernato-BlackItalic'
-font=instantiateVariableFont(TTFont(SOURCE),{"wght":900},inplace=True)
+weight_class = int(sys.argv[3]) if len(sys.argv)>3 else 900
+if weight_class not in (800,900): raise ValueError('Supported weights: 800 and 900')
+family_weight = 'Black' if weight_class==900 else 'ExtraBold'
+is_italic = TTFont(SOURCE)['post'].italicAngle != 0
+font_style = family_weight + (' Italic' if is_italic else '')
+style_key = font_style.replace(' ', '')
+FONT_PS='Pernato-' + style_key
+font=instantiateVariableFont(TTFont(SOURCE),{"wght":weight_class},inplace=True)
 glyphset=font.getGlyphSet()
 glyphorder=font.getGlyphOrder()
 cmap=font.getBestCmap()
 rev={}
 for code,g in cmap.items():
     if code <= 0x10FFFF: rev.setdefault(g,chr(code))
-shear=math.tan(math.radians(9.5))-math.tan(math.radians(8.0))
+shear=math.tan(math.radians(9.5))-math.tan(math.radians(8.0)) if is_italic else 0
 xs={'P':.965,'r':.97,'o':1.004,'c':1.033,'e':1.015,'l':1.015,'p':1.00}
 def category(n):
     c=rev.get(n,'')
@@ -124,19 +130,19 @@ for n in glyphorder:
 for tag in ['prep','fpgm','cvt ','STAT','HVAR','VVAR','MVAR','DSIG']:
     if tag in font: del font[tag]
 font['maxp'].maxSizeOfInstructions=0
-font['post'].italicAngle=-9.5
-font['OS/2'].usWeightClass=900
+font['post'].italicAngle=-9.5 if is_italic else 0
+font['OS/2'].usWeightClass=weight_class
 font['OS/2'].sxHeight=550
 font['OS/2'].sCapHeight=742
 font['OS/2'].fsType=0
 font['OS/2'].achVendID='NONE'
-font['OS/2'].fsSelection=(font['OS/2'].fsSelection|1)&~64
-font['head'].macStyle |= 2
+font['OS/2'].fsSelection=((font['OS/2'].fsSelection|1)&~64) if is_italic else ((font['OS/2'].fsSelection|64)&~(1|32|512))
+font['head'].macStyle = (font['head'].macStyle|2) if is_italic else (font['head'].macStyle&~3)
 # Keep the full upstream copyright/OFL; remove trademark names for derivative.
 nt=font['name']; origcopy=nt.getDebugName(0)
 for k in [0,1,2,3,4,5,6,7,8,9,10,11,12,16,17,18,20,21,22,25,256,260,274]:
     nt.removeNames(nameID=k)
-names={0:origcopy+'\nCopyright 2026 The Pernato Project Authors.',1:NAME+' Black',2:'Italic',3:'Pernato;1.000;BlackItalic',4:NAME+' Black Italic',5:'Version 1.000',6:FONT_PS,8:'Pernato project',9:'Based on Libre Franklin by Pablo Impallari, Rodrigo Fuenzalida, Nhung Nguyen',10:'Modified OFL typeface with adjusted stroke weight, x-height, slant, proportions and spacing; display use.',16:NAME,17:'Black Italic'}
+names={0:origcopy+'\nCopyright 2026 The Pernato Project Authors.',1:NAME+' '+family_weight,2:'Italic' if is_italic else 'Regular',3:'Pernato;1.000;'+style_key,4:NAME+' '+font_style,5:'Version 1.000',6:FONT_PS,8:'Pernato project',9:'Based on Libre Franklin by Pablo Impallari, Rodrigo Fuenzalida, Nhung Nguyen',10:'Modified OFL typeface with adjusted stroke weight, x-height, slant, proportions and spacing; display use.',16:NAME,17:font_style}
 for k,v in names.items():
     nt.setName(v,k,3,1,0x409)
     if all(ord(c)<128 for c in v): nt.setName(v,k,1,0,0)

@@ -11,6 +11,8 @@ src=Path(sys.argv[1] if len(sys.argv)>1 else 'v1/Pernato-BlackItalic.ttf')
 out=Path(sys.argv[2] if len(sys.argv)>2 else 'v2')
 out.mkdir(parents=True,exist_ok=True)
 f=TTFont(src)
+style_key=('Black' if f['OS/2'].usWeightClass==900 else 'ExtraBold') + ('Italic' if f['post'].italicAngle != 0 else '')
+version='1.100' if style_key=='BlackItalic' else '1.200'
 gs=f.getGlyphSet(); cmap=f.getBestCmap(); rev={}
 for c,n in cmap.items(): rev.setdefault(n,chr(c))
 def dist(a,b):return math.hypot(a[0]-b[0],a[1]-b[1])
@@ -139,10 +141,10 @@ for n,g in new.items():f['glyf'][n]=g;f['hmtx'][n]=new_m[n]
 print('refined glyphs',changed,'corners',corners,'samples',key)
 nt=f['name']
 for rec in nt.names:
-    if rec.nameID==5:rec.string='Version 1.100'.encode(rec.getEncoding())
-    elif rec.nameID==3:rec.string='Pernato;1.100;BlackItalic'.encode(rec.getEncoding())
+    if rec.nameID==5:rec.string=('Version '+version).encode(rec.getEncoding())
+    elif rec.nameID==3:rec.string=('Pernato;'+version+';'+style_key).encode(rec.getEncoding())
     elif rec.nameID==10:rec.string='Modified OFL typeface with adjusted stroke weight, x-height, slant, proportions tightened terminal corners and optically refined sidebearings; display use.'.encode(rec.getEncoding())
-f['head'].fontRevision=1.1
+f['head'].fontRevision=float(version)
 f.recalcTimestamp=False
-f.save(out/'Pernato-BlackItalic.ttf')
-w=TTFont(out/'Pernato-BlackItalic.ttf');w.flavor='woff2';w.save(out/'Pernato-BlackItalic.woff2')
+f.save(out/('Pernato-'+style_key+'.ttf'))
+w=TTFont(out/('Pernato-'+style_key+'.ttf'));w.flavor='woff2';w.save(out/('Pernato-'+style_key+'.woff2'))
