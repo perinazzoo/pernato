@@ -1,5 +1,19 @@
 @font-face {
   font-family: "Pernato";
+  src: url("./fonts/Pernato-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pernato";
+  src: url("./fonts/Pernato-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pernato";
   src: url("./fonts/Pernato-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;

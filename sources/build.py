@@ -18,8 +18,8 @@ OUT=Path(sys.argv[2] if len(sys.argv)>2 else "output")
 OUT.mkdir(parents=True,exist_ok=True)
 NAME='Pernato'
 weight_class = int(sys.argv[3]) if len(sys.argv)>3 else 900
-if weight_class not in (600,700,800,900): raise ValueError('Supported weights: 600, 700, 800 and 900')
-family_weight = {600:'SemiBold',700:'Bold',800:'ExtraBold',900:'Black'}[weight_class]
+if weight_class not in (500,600,700,800,900): raise ValueError('Supported weights: 500, 600, 700, 800 and 900')
+family_weight = {500:'Medium',600:'SemiBold',700:'Bold',800:'ExtraBold',900:'Black'}[weight_class]
 is_italic = TTFont(SOURCE)['post'].italicAngle != 0
 font_style = family_weight + (' Italic' if is_italic else '')
 style_key = font_style.replace(' ', '')
@@ -141,7 +141,7 @@ font['head'].macStyle = (font['head'].macStyle|2) if is_italic else (font['head'
 if weight_class==700:
     font['OS/2'].fsSelection=(font['OS/2'].fsSelection|32)&~64
     font['head'].macStyle|=1
-elif weight_class==600:
+elif weight_class in (500,600):
     font['OS/2'].fsSelection&=~32
     font['head'].macStyle&=~1
 # Keep the full upstream copyright/OFL; remove trademark names for derivative.

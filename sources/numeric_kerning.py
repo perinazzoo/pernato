@@ -49,14 +49,15 @@ for a in chars:
         if amount>=5:
             pairs[ga,gb]=(buildValue({'XAdvance':amount}),None)
             changes.append((a+b,round(gap,1),amount))
-gpos=f['GPOS'].table
-lookup=buildLookup(buildPairPosGlyphs(pairs,f.getReverseGlyphMap()))
-index=len(gpos.LookupList.Lookup)
-gpos.LookupList.Lookup.append(lookup);gpos.LookupList.LookupCount=len(gpos.LookupList.Lookup)
-for feature in gpos.FeatureList.FeatureRecord:
-    if feature.FeatureTag=='kern':
-        feature.Feature.LookupListIndex.append(index)
-        feature.Feature.LookupCount=len(feature.Feature.LookupListIndex)
+if pairs:
+    gpos=f['GPOS'].table
+    lookup=buildLookup(buildPairPosGlyphs(pairs,f.getReverseGlyphMap()))
+    index=len(gpos.LookupList.Lookup)
+    gpos.LookupList.Lookup.append(lookup);gpos.LookupList.LookupCount=len(gpos.LookupList.Lookup)
+    for feature in gpos.FeatureList.FeatureRecord:
+        if feature.FeatureTag=='kern':
+            feature.Feature.LookupListIndex.append(index)
+            feature.Feature.LookupCount=len(feature.Feature.LookupListIndex)
 for rec in f['name'].names:
     if rec.nameID==5:rec.string='Version 1.400'.encode(rec.getEncoding())
     elif rec.nameID==3:rec.string=rec.toUnicode().replace('1.300','1.400').encode(rec.getEncoding())
