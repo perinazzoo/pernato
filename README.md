@@ -4,7 +4,7 @@
 
 **Pernato** is an open-source, heavy display typeface built for assertive headlines, titles and brand accents. It is a customized derivative of [Libre Franklin](https://github.com/googlefonts/Libre-Franklin), with sharpened terminals, compact uppercase proportions, and refined optical spacing.
 
-The family includes four static styles: ExtraBold (800) and Black (900), each in upright and italic. Every style has 918 mapped Unicode characters, extended Latin coverage (including Brazilian Portuguese), numerals, punctuation and inherited OpenType features. The upright styles are drawn from the upright upstream font rather than mechanically unslanting the italic. All four styles share the same 1.4 internal version and are built with the same refinement pipeline. The 1.3 update introduces a straight diagonal on 7, firmer 6/9 forms, and subtly squared bowls while preserving all advance widths. See [the numeral comparison](assets/numeral-refinement.png). Version 1.4 adds optical kerning for tight numeric pairs without changing the outlines or nominal glyph advances. See [the tracking comparison](assets/numeric-kerning.png).
+The family includes four static styles: ExtraBold (800) and Black (900), each in upright and italic. Every style has 918 mapped Unicode characters, extended Latin coverage (including Brazilian Portuguese), numerals, punctuation and inherited OpenType features. The upright styles are drawn from the upright upstream font rather than mechanically unslanting the italic. All four styles share the same 1.5 internal version and are built with the same refinement pipeline. The 1.3 update introduces a straight diagonal on 7, firmer 6/9 forms, and subtly squared bowls while preserving all advance widths. See [the numeral comparison](assets/numeral-refinement.png). Version 1.4 adds optical kerning for tight numeric pairs without changing the outlines or nominal glyph advances. See [the tracking comparison](assets/numeric-kerning.png). Version 1.5 narrows the entire family horizontally by approximately 2.82%, including advances and kerning, without changing vertical metrics. See [the width comparison](assets/width-comparison.png).
 
 ## Download
 
@@ -40,7 +40,7 @@ The italic font files contain the italic drawing; avoid applying an additional s
 
 ## Build
 
-The repository contains the original, unmodified OFL-licensed upstream variable fonts and the four reproducible build and refinement scripts.
+The repository contains the original, unmodified OFL-licensed upstream variable fonts and the five reproducible build and refinement scripts.
 
 ```sh
 python -m pip install -r sources/requirements.txt
@@ -51,7 +51,8 @@ python sources/build.py 'sources/upstream/LibreFranklin-Italic[wght].ttf' build 
 for style in ExtraBold ExtraBoldItalic Black BlackItalic; do
   python sources/refine.py "build/Pernato-${style}.ttf" build/refined
   python sources/angular.py "build/refined/Pernato-${style}.ttf" build/angular
-  python sources/numeric_kerning.py "build/angular/Pernato-${style}.ttf" fonts
+  python sources/numeric_kerning.py "build/angular/Pernato-${style}.ttf" build/kerned
+  python sources/width.py "build/kerned/Pernato-${style}.ttf" fonts
 done
 ```
 
