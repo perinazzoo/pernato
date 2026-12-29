@@ -4,7 +4,7 @@
 
 **Pernato** is an open-source, heavy display typeface built for assertive headlines, titles and brand accents. It is a customized derivative of [Libre Franklin](https://github.com/googlefonts/Libre-Franklin), with sharpened terminals, compact uppercase proportions, and refined optical spacing.
 
-The family includes four static styles: ExtraBold (800) and Black (900), each in upright and italic. Every style has 918 mapped Unicode characters, extended Latin coverage (including Brazilian Portuguese), numerals, punctuation and inherited OpenType features. The upright styles are drawn from the upright upstream font rather than mechanically unslanting the italic. All four styles share the same 1.3 internal version and are built with the same refinement pipeline. The 1.3 update introduces a straight diagonal on 7, firmer 6/9 forms, and subtly squared bowls while preserving all advance widths. See [the numeral comparison](assets/numeral-refinement.png).
+The family includes four static styles: ExtraBold (800) and Black (900), each in upright and italic. Every style has 918 mapped Unicode characters, extended Latin coverage (including Brazilian Portuguese), numerals, punctuation and inherited OpenType features. The upright styles are drawn from the upright upstream font rather than mechanically unslanting the italic. All four styles share the same 1.4 internal version and are built with the same refinement pipeline. The 1.3 update introduces a straight diagonal on 7, firmer 6/9 forms, and subtly squared bowls while preserving all advance widths. See [the numeral comparison](assets/numeral-refinement.png). Version 1.4 adds optical kerning for tight numeric pairs without changing the outlines or nominal glyph advances. See [the tracking comparison](assets/numeric-kerning.png).
 
 ## Download
 
@@ -30,14 +30,17 @@ h1 {
   font-weight: 900; /* or 800 */
   font-style: normal; /* or italic */
   font-synthesis: none;
+  font-kerning: normal;
 }
 ```
+
+For large numbers, start with `letter-spacing: 0` or `-0.01em`. More negative tracking can cause tight pairs to touch.
 
 The italic font files contain the italic drawing; avoid applying an additional skew transform. Use the family for display text and pair it with a neutral typeface for long passages.
 
 ## Build
 
-The repository contains the original, unmodified OFL-licensed upstream variable fonts and the three reproducible outline-refinement scripts.
+The repository contains the original, unmodified OFL-licensed upstream variable fonts and the four reproducible build and refinement scripts.
 
 ```sh
 python -m pip install -r sources/requirements.txt
@@ -47,7 +50,8 @@ python sources/build.py 'sources/upstream/LibreFranklin[wght].ttf' build 900
 python sources/build.py 'sources/upstream/LibreFranklin-Italic[wght].ttf' build 900
 for style in ExtraBold ExtraBoldItalic Black BlackItalic; do
   python sources/refine.py "build/Pernato-${style}.ttf" build/refined
-  python sources/angular.py "build/refined/Pernato-${style}.ttf" fonts
+  python sources/angular.py "build/refined/Pernato-${style}.ttf" build/angular
+  python sources/numeric_kerning.py "build/angular/Pernato-${style}.ttf" fonts
 done
 ```
 
